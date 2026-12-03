@@ -1,11 +1,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width" />
 
-{{- if .IsHome -}}
-<meta name="description" content="{{ site.Params.Description }}" />
-{{- else -}}
-<meta name="description" content="{{ .Params.Description }}" />
-{{- end }}
+{{ partial "social-meta.html" . }}
 
 <title>
   {{ if .IsHome }} {{ site.Title }} {{ else }} {{ printf "%s | %s" .Title
