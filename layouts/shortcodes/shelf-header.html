@@ -1,12 +1,13 @@
+{{ $shelfData := partial "shelf-data.html" . }}
 <div class="bookcase" data-bookcase>
   {{ range $kind := slice "books" "textbooks" }}
-    {{ $entries := sort (index hugo.Data.shelf $kind) "title" "asc" }}
+    {{ $entries := sort (index $shelfData.shelf $kind) "title" "asc" }}
     <section class="bookcase-section" aria-labelledby="case-{{ $kind }}">
       <h2 id="case-{{ $kind }}">{{ $kind | title }} <span>{{ len $entries }}</span></h2>
       <div class="bookcase-rows" data-bookcase-rows>
         {{ range $index, $entry := $entries }}
-          {{ $palette := index hugo.Data.shelf_colors .id }}
-          {{ $art := index hugo.Data.shelf_art .id }}
+          {{ $palette := index $shelfData.shelf_colors .id }}
+          {{ $art := index $shelfData.shelf_art .id }}
           {{ if not $palette }}{{ errorf "Shelf book %q needs a palette in data/shelf_colors.yaml" .id }}{{ end }}
           {{ if not $art }}{{ errorf "Shelf book %q needs artwork in data/shelf_art.yaml" .id }}{{ end }}
           {{ $seed := int (printf "0x%s" (substr (crypto.MD5 .id) 0 6)) }}
