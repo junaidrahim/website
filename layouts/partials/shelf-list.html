@@ -1,5 +1,6 @@
+{{ $shelfData := partial "shelf-data.html" . }}
 {{ $kind := .kind }}
-{{ $entries := index hugo.Data.shelf $kind }}
+{{ $entries := index $shelfData.shelf $kind }}
 {{ if $entries }}
 <ol class="shelf-list">
   {{ range sort $entries "title" "asc" }}

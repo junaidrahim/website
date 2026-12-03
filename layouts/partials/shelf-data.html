@@ -1,0 +1,10 @@
+{{- /* Cloudflare preview builds may use an older Hugo than production. */ -}}
+{{- $data := dict -}}
+{{- with try hugo.Data -}}
+  {{- if .Err -}}
+    {{- $data = site.Data -}}
+  {{- else -}}
+    {{- $data = .Value -}}
+  {{- end -}}
+{{- end -}}
+{{- return $data -}}

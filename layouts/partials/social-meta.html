@@ -1,0 +1,35 @@
+{{- $title := cond .IsHome site.Title .Title -}}
+{{- $description := .Description -}}
+{{- if and (not $description) .IsPage -}}
+  {{- $description = .Summary -}}
+{{- end -}}
+{{- $description = (default site.Params.description $description) | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- if not $description -}}
+  {{- $description = site.Params.description -}}
+{{- end -}}
+{{- $description = $description | truncate 200 | htmlUnescape -}}
+{{- $article := and .IsPage (eq .Section "posts") -}}
+{{- $kind := cond $article "article" "website" -}}
+{{- $image := partial "social-image.html" (dict "title" $title "description" $description) -}}
+{{- $alt := printf "Title card for %s" $title -}}
+<meta name="description" content="{{ $description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:type" content="{{ $kind }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:image" content="{{ $image.Permalink }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="{{ $image.Width }}">
+<meta property="og:image:height" content="{{ $image.Height }}">
+<meta property="og:image:alt" content="{{ $alt }}">
+{{- if and $article (not .PublishDate.IsZero) }}
+<meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@junaidrahim">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $image.Permalink }}">
+<meta name="twitter:image:alt" content="{{ $alt }}">

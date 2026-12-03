@@ -1,0 +1,14 @@
+{{- /* Render a JPEG per page at build time. X cannot use an SVG as a card image. */ -}}
+{{- $base := resources.Get "images/social/paper.png" -}}
+{{- $font := resources.FromString "social/iowan.ttf" (readFile "static/iowan-old-style-bt.ttf") -}}
+{{- $title := .title | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 108 | htmlUnescape -}}
+{{- $titleSize := cond (gt (strings.RuneCount $title) 58) 60 72 -}}
+{{- $description := .description | truncate 145 | htmlUnescape -}}
+{{- $image := $base.Filter
+  (images.Text "JUNAID.FOO  /  WRITING & NOTES" (dict "color" "#385568" "size" 23 "x" 84 "y" 78))
+  (images.Text $title (dict "font" $font "color" "#242424" "size" $titleSize "linespacing" 7 "x" 84 "y" 141))
+  (images.Text $description (dict "font" $font "color" "#385568" "size" 31 "linespacing" 8 "x" 84 "y" 388))
+  (images.Text site.Title (dict "font" $font "color" "#242424" "size" 28 "x" 84 "y" 522))
+  (images.Process "jpg q88")
+-}}
+{{- return $image -}}
