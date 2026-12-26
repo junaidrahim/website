@@ -12,14 +12,14 @@ draft: false
 ---
 
 > Originally submitted for
-> [the pragmatic engineer essay contest](https://blog.pragmaticengineer.com/how-software-engineering-is-changing-an-essay-challenge/).
+> [the pragmatic engineer essay contest](https://newsletter.pragmaticengineer.com/p/essay-challenge-part-2).
 
 In January 2026, our founder announced in the engineering-wide Slack channel that \~zero “hand-crafted” code would be
-allowed from that day forward at Atlan.
+allowed from that day forward at [Atlan](https://atlan.com/).
 
 The next time any of us wrote code by hand, we’d have to explain ourselves for the grave sin we had just committed. This
 was an org-wide mandate with the only exception being legacy systems that required some manual effort to fix intricate
-bugs, but if you were working on a new system at Atlan, you could not write code for it by hand. We were told to treat
+bugs, but if you were working on a new system at [Atlan](https://atlan.com/), you could not write code for it by hand. We were told to treat
 the act of writing code by hand with the same seriousness as we would a SEV1 incident: we would sit down and review the
 exact circumstances that had stopped us from using agentic tools to build and/or improve that particular system or
 product.
@@ -55,13 +55,13 @@ As you will see, during the transition I played a key role in trying to drum up 
 on committees that made decisions about company-wide procurement and the developer evangelism that followed. And it’s
 about reflecting on that excitement and at the same time struggling to find meaning in what I did.
 
-I moved on from Atlan in April 2026 and transitioned into a more AI research role. That decision was separate from the
+I moved on from [Atlan](https://atlan.com/) in April 2026 and transitioned into a more AI research role. That decision was separate from the
 transition I describe here. After five years doing similar work at the same company, I was bored and wanted to try
 something different. I wanted to do more research-adjacent work on agentic platforms and data analysis agents. I've had
 time since then to reflect on those years and write this memoir.
 
-I came into Atlan in 2021 as an intern. I was a sophomore at college pursuing my engineering degree in computer science.
-Atlan, back then, was primarily a data catalog product. The bread and butter of the platform was to fetch metadata from
+I came into [Atlan](https://atlan.com/) in 2021 as an intern. I was a sophomore at college pursuing my engineering degree in computer science.
+[Atlan](https://atlan.com/), back then, was primarily a data catalog product. The bread and butter of the platform was to fetch metadata from
 every tool in the modern data stack and build a 360-degree pane of glass for your data estate. On top of this metadata,
 it offered features like data governance and end-to-end data lineage.
 
@@ -73,7 +73,7 @@ My first task ever was to build a connector that could extract metadata from Pos
 our metadata store. This involved writing fairly complex SQL queries that queried and joined data from PostgreSQL’s
 information schema and some other pg_* tables. This task alone took me around three weeks to ship to completion.
 
-Atlan’s engineering culture during my early years was one of merit and earned trust, nothing radically different from
+[Atlan](https://atlan.com/)’s engineering culture during my early years was one of merit and earned trust, nothing radically different from
 tech startups of our size. You had to be in the trenches and ship consistently to earn your stripes and if you got
 results, you would be trusted with higher scope and stakes, regardless of pedigree or seniority.
 
@@ -172,7 +172,7 @@ months, almost everyone in the company had run Claude Code and understood how ra
 now with AI.
 
 I was part of the team responsible for designing the onboarding structure for the incoming class of new interns we had
-every year. Atlan was a fully remote company and it was really hard to onboard interns in a remote setup, so to
+every year. [Atlan](https://atlan.com/) was a fully remote company and it was really hard to onboard interns in a remote setup, so to
 jump-start the process, we would fly out the new set of interns for an onboarding offsite, where senior engineers from
 every team would also join us and spend the week working with the interns in person to onboard them, explain how our
 systems worked and end the week with a fun hackathon. It was one of the most exciting weeks for me every year. We all
@@ -230,7 +230,7 @@ needed a cluster just to test things. This really pissed off a lot of people.
 
 I think the SDK effort started towards the end of 2023. The idea was to move to Temporal so we could write workflows as
 code, and build a thin wrapper around its SDK. We wanted engineers to be able to define dataframe-like operations
-easily, with ergonomic APIs for connecting to other Atlan services. We also wanted to expand the number of connectors we
+easily, with ergonomic APIs for connecting to other [Atlan](https://atlan.com/) services. We also wanted to expand the number of connectors we
 offered by getting third-party developers and system integrators to build them. For that to work, we needed a mature SDK
 that made building a connector straightforward.
 
@@ -297,7 +297,7 @@ day work to leverage AI as much as possible. This followed a phase of token usag
 use AI as much as possible. People were brought into calls for instructions and tutorials on how to use these tools, and
 to discuss their reservations.
 
-It was becoming increasingly clear that the new direction of engineering culture at Atlan would be one of AI-native
+It was becoming increasingly clear that the new direction of engineering culture at [Atlan](https://atlan.com/) would be one of AI-native
 engineering. I remember a few very senior engineers who specialized in frontend work leaving because the leadership
 wanted them to become more full-stack and take on a broader scope as the coding agents could do most of the frontend
 work. But they insisted that they wanted to specialize and go deeper in their frontend expertise. This was one of those
