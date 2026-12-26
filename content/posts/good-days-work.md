@@ -12,7 +12,8 @@ draft: false
 ---
 
 > Originally submitted for
-> [the pragmatic engineer essay contest](https://newsletter.pragmaticengineer.com/p/essay-challenge-part-2).
+> [The Pragmatic Engineer essay contest](https://blog.pragmaticengineer.com/how-software-engineering-is-changing-an-essay-challenge/).
+> Named a runner-up in the [results announcement](https://newsletter.pragmaticengineer.com/p/essay-challenge-part-2).
 
 In January 2026, our founder announced in the engineering-wide Slack channel that \~zero “hand-crafted” code would be
 allowed from that day forward at [Atlan](https://atlan.com/).
