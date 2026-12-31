@@ -25,213 +25,67 @@ Every book addition includes its cover treatment, not just an inventory entry:
   themes. Check that the drawing fits, the text and controls remain readable, and closing restores focus. The build rejects
   missing palette/artwork mappings or SVG assets.
 
-## Writing system
+## Writing
 
+Use one canonical Markdown file per post: `content/posts/<slug>.md`, or `content/posts/<slug>/index.md` when the post
+owns images or downloadable files. Junaid and agents work directly in that file. Agents may research, outline, draft,
+edit, fact-check, add citations, and manage metadata as part of the requested writing task; preserve Junaid's voice and
+follow any narrower instruction, such as review-only.
 
-This repository is the source of truth for public technical writing and its research history. It is deliberately split
-into a public surface and a private working layer:
+Keep working notes, source links, open questions, and prose in the same Markdown file while it is a draft. Use headings
+only as needed; do not create separate notebook folders, source ledgers, lifecycle files, or writing skills. Existing
+material under `writing/` is historical context, not a required workflow; preserve it unless Junaid asks otherwise.
 
-- `content/posts/` contains published posts and Hugo drafts that can be rendered by the site.
-- `writing/ideas/` contains selected seeds that are not yet active notebooks.
-- `writing/notebooks/technical/` contains active junaid.foo workspaces.
-- `writing/notebooks/undertones/` contains active reflective Substack workspaces.
-- Each lane's `archive/` contains published or parked notebooks.
-- `writing/archive/blog-notes/` preserves historical, consolidated, and cancelled source notes.
-- `writing/references/` contains writing references rather than candidate posts.
-- `.agents/skills/notebooks/` contains the complete operating instructions and templates.
-
-Research, source ledgers, reviews, and agent artifacts never belong under `content/`.
-
-### The sacred boundary
-
-Junaid writes `draft.md`. Agents do everything else.
-
-Agents must not compose, rewrite, expand, polish, or silently edit prose in `draft.md`. They may edit that file only
-when Junaid explicitly requests one of four operations: insert `[S#]` citation markers, add removable
-`<!-- fact-check: ... -->` comments, fix a specific identified typo, or perform a mechanical publication export after
-the draft is confirmed ready. Suggested language or structure goes in `artifacts/`.
-
-| Path          | Owner            | Agent permissions                                                |
-| ------------- | ---------------- | ---------------------------------------------------------------- |
-| `draft.md`    | Junaid           | No prose; only the four explicitly requested operations above.   |
-| `notebook.md` | Shared           | Update current state and append to the log.                      |
-| `sources.md`  | Agent-maintained | Add verified sources; preserve manual entries.                   |
-| `research/*`  | Agent-maintained | Create and update bounded findings.                              |
-| `artifacts/*` | Agent-maintained | Create reviews, diagrams, experiments, reports, and suggestions. |
-
-The authoritative operational rules are in [`.agents/skills/notebooks/SKILL.md`](.agents/skills/notebooks/SKILL.md).
-
-### Daily commands
+### Start and preview
 
 ```sh
-uv run --frozen python main.py status
-uv run --frozen python main.py status --all
-uv run --frozen python main.py status --json
-uv run --frozen python main.py doctor
-
-uv run --frozen python main.py new a-lowercase-slug "Working title" --kind technical
-uv run --frozen python main.py promote an-existing-idea --kind technical
-uv run --frozen python main.py archive a-slug --status parked --reason "Why it stopped"
-uv run --frozen python main.py revive a-slug --status researching --reason "Why now"
+hugo new content posts/a-lowercase-slug.md
+hugo server --buildDrafts
 ```
 
-The root `main.py` entry point runs through the committed `uv` project; it requires no globally installed Python package
-other than `uv` and does not require the Obsidian vault.
+The default archetype creates posts with `draft: true`. Keep that flag until Junaid explicitly approves publication.
+`task dev` and `task build` exclude drafts; use `hugo server --buildDrafts` when working on an unpublished post.
+Draft exclusion is not confidentiality: committed files remain visible to anyone with repository access. Never commit
+secrets, confidential research, customer information, or private internal material, even in working notes.
 
-### Notebook anatomy
+### Research and review
 
-```text
-writing/notebooks/<lane>/<slug>/
-├── notebook.md      # state, questions, streams, next action, append-only log
-├── draft.md         # Junaid's prose
-├── sources.md       # stable citation records
-├── research/        # one bounded question per file
-└── artifacts/       # reviews, suggestions, diagrams, code, results
-```
+Search existing repository material first, then primary external sources. Keep source links beside the claims they
+support or in a references section in the same file. Quotations must be exact and have a page, section, or timestamp;
+distinguish paraphrases from quotations. Mark unsupported claims clearly in working notes rather than inventing facts
+or sources. Use the site's existing inline-link or footnote conventions.
 
-Valid notebook states are `researching`, `drafting`, `reviewing`, `ready`, `published`, and `parked`. Valid
-research-stream states are `open`, `running`, `landed`, and `dropped`. The state above `## Log` in `notebook.md`
-reflects current truth; the log is append-only.
+Check argument, structure, clarity, repetition, definitions, scope, opening, and ending. Verify factual claims and
+time-sensitive names. Remove customer and internal project names, unreleased products, private strategy or figures,
+internal conversations, and identifying architecture details. For dbt-related writing, use `dbt`, `dbt Labs`, current
+official product names, and `dbt platform` unless a historical quotation requires otherwise.
 
-### Lifecycle
+For experiment-backed claims, record reproducible commands, runtime/configuration, measured definitions, failures,
+distributions, percentiles, and a meaningful baseline in the post. Keep necessary code or data beside the post in its
+page bundle. If the measurements contradict the planned claim, change the claim.
 
-#### 1. Capture
+### Publication
 
-A selected but early seed goes in `writing/ideas/<slug>.md`. It records a working title, argument or question, why it
-matters, existing material, evidence or implementation required, related posts, and possible fate. Passing thoughts do
-not need committed notebooks.
+Before publishing, remove working notes and unresolved placeholders, resolve factual questions, check links and
+citations, and finish the title, date, summary, and description. Keep `draft: true` through the initial preview.
+Inspect code, footnotes, images, math, light and dark themes, and a narrow viewport. Show Junaid the page or diff;
+change to `draft: false` only after explicit approval. There is no separate export or archive step.
 
-#### 2. Create or promote
+Install or update the theme with `task theme`, format public Markdown with `task format`, and build with `task build`.
+Confirm that a production build excludes unfinished drafts; a draft-enabled preview is not evidence of publication.
 
-`notebook new` validates a lowercase hyphenated slug, refuses overwrites, and creates all required files and
-directories. It deliberately leaves thesis and claim fields blank for Junaid.
-
-`notebook promote` preserves the original idea in place, copies it to `artifacts/seed.md`, and records provenance. It
-copies an existing outline into `draft.md` only if the idea explicitly encloses that Junaid-authored material between
-`draft-outline:start` and `draft-outline:end` comments. Agent-generated structural suggestions belong in artifacts.
-
-#### 3. Research
-
-Start with one answerable question. Search existing repository material first and primary external sources next.
-Historical vault material may be consulted when available, but the repository workflow cannot depend on it. Put one
-stream in one research file, record sources actually used in `sources.md`, and cite them with stable `[S#]` IDs.
-
-Every quotation is exact and has a page, section, or timestamp. Paraphrases are labelled. Unsupported claims are
-`UNVERIFIED`; sources are never invented. Put implications under “What this means for the draft,” not in the draft.
-Close a stream as `landed` or `dropped`, update the notebook, and append a log entry. Stop researching when the central
-claim is sufficiently supported.
-
-Independent streams can run in parallel when each worker writes only to its assigned stream or artifact. Deduplicate
-shared sources before citation IDs enter the draft.
-
-#### 4. Draft
-
-Junaid changes or authorizes the change to `drafting` when prose begins. Agents may answer questions, find evidence,
-build examples, run experiments, create diagrams, compare structures, and point out missing support. All of that work
-stays outside `draft.md`.
-
-The notebook's next action should name the smallest useful move: explain one mechanism, finish a benchmark description,
-resolve one disputed claim, or write one section. The system biases toward finishing rather than opening new work.
-
-#### 5. Cite
-
-When explicitly asked, an agent matches factual claims to verified source records and inserts only the requested `[S#]`
-markers. Missing evidence becomes a research stream or a note in a review artifact. A references section is mechanical
-work and can be generated only when requested.
-
-#### 6. Review
-
-A review creates `artifacts/review-YYYY-MM-DD.md` and leaves the draft unchanged. It classifies factual claims as
-supported, needing a source, contradicted, too strong, or time-sensitive. Editorial notes are keyed to exact sections or
-quoted lines and cover argument, structure, clarity, repetition, definitions, transitions, scope, opening, and ending:
-your call, your words.
-
-The review also checks for customer and internal names, unreleased products, private strategy or figures, internal
-conversations, and identifying architecture details. For dbt-related writing, use `dbt`, `dbt Labs`, current official
-product names, and `dbt platform` unless a historical quotation requires otherwise.
-
-#### 7. Ready
-
-`ready` means Junaid says the prose is complete, required research and fact-checking have landed, citations resolve,
-proprietary material is checked, images and code exist, and the page and metadata are ready. It does not mean published.
-
-#### 8. Publish
-
-Publishing is explicit. Inspect existing site frontmatter and use a single Markdown file for asset-free posts or a page
-bundle when the post owns images or downloadable files. Mechanically copy the approved human draft, translate citations
-to the site's format, copy only used assets, and add meaningful alt text.
-
-Keep the Hugo page `draft: true` for the initial render. Run formatting, build the site, and inspect links, code,
-footnotes, images, math, and narrow layouts. Show Junaid the page or diff. Change to `draft: false` only after explicit
-approval. Record the URL and date, set the notebook to `published`, append the log, and archive it.
-
-The page under `content/posts/` is the canonical published body. The archived notebook is the canonical research
-history. Undertones follows the same boundary but targets Substack and is not added to Hugo unless requested.
-
-#### 9. Park, archive, and revive
-
-`notebook archive` records why work stopped, updates the date/status, appends a log entry, and moves the entire notebook
-into its lane's archive. It never deletes research. Use `published` for completed work and `parked` for work that may
-return.
-
-`notebook revive` only revives a parked notebook. It refuses collisions, preserves the log, records why the piece
-returned, and moves it back to the active lane with a current active state. `status` omits archives by default;
-`status --all` includes them.
-
-### Hugo
-
-Install or update the theme once with `task theme`. Run the local site with `task dev`, build it with
-`task build`, and format Markdown with `task format`.
-
-Hugo excludes a page whose frontmatter says `draft: true` from a normal production build. Before assuming a
-work-in-progress is private, also run `uv run --frozen python main.py doctor`; it checks notebook targets and scans
-public pages for unfinished markers. A local preview can include drafts, so do not confuse preview visibility with
-production publication.
-
-#### Images and page bundles
-
-Use `content/posts/<slug>.md` when there are no post-owned assets. Use `content/posts/<slug>/index.md` with images
-beside it when the post owns assets. Reference only the files the page uses, add descriptive alt text, and inspect the
-light and dark site themes plus a narrow viewport. Diagrams follow the Working Notes language in this file and should
-normally be native accessible SVG.
-
-### Citations
-
-`sources.md` is the notebook citation source of truth. Stable IDs look like `[S1]`. Each record contains a verifiable
-URL or repository-relative migrated path, access date, type, exact quotations with locators or labelled paraphrases,
-draft use, and reliability. Do not casually renumber an ID used by the draft. During publication, convert those markers
-mechanically into the citation form already used by the site.
-
-### Experiment-backed posts
-
-Put code, commands, data, and output under `artifacts/`. Python experiments use `uv`, include one reproducible local
-command, and produce a local Markdown or HTML report without requiring hosted experiment tracking. Record the
-machine/runtime/configuration, the measured definition, failures, distributions and percentiles, and a meaningful
-baseline. If the result contradicts the planned title, change the claim.
+Reference only assets the post uses, give images descriptive alt text, and use the Working Notes visual language below
+for diagrams. Prefer native accessible SVG; use page bundles for post-owned assets.
 
 ### Editorial principles
 
 Build a timeless catalogue rather than viral output. Prefer a shippable iteration to indefinite polish, one concrete
 mechanism to a field survey, and real code, protocols, measurements, and failure modes to generic framing. Write for
-technical readers without assuming Junaid's local context. Preserve the mechanism from real work while abstracting
+technical readers without assuming Junaid's local context. Preserve mechanisms from real work while abstracting
 private details.
 
 Use sentence-case titles. Avoid clickbait, listicle padding, generic openings, emojis, filler, and generic AI voice.
-Start with a mechanism, observation, incident, or argument. Do not rewrite Junaid's voice.
-
-### Structural verification
-
-```sh
-task notebook-test
-task notebook-doctor
-task notebook-status
-task format
-task build
-```
-
-`notebook doctor` checks required files, frontmatter, slugs, lifecycle state, ownership banners, citation IDs, research
-references, target collisions, unfinished targets exposed as public pages, misplaced research, and unresolved Obsidian
-links.
+Start with a mechanism, observation, incident, or argument. Preserve Junaid's voice.
 
 ## Diagram and Illustration Design Language: Working Notes
 

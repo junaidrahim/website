@@ -4,10 +4,9 @@ Source for [junaid.foo](https://junaid.foo) — a Hugo site.
 
 ## Working in this repo
 
-Published posts live in `content/posts/`. Research, active drafts, and ideas live under `writing/`.
-The agent-safe notebook workflow is documented in [`AGENTS.md`](AGENTS.md). The central rule is
-simple: Junaid writes every notebook's `draft.md`; agents do the research, sourcing, review, and
-tooling around it.
+Published posts and drafts live in `content/posts/`. Use one Markdown file per post; agents can manage
+research, notes, source links, prose, and metadata directly in that file. Posts with assets use one
+`index.md` in a page bundle. See [`AGENTS.md`](AGENTS.md) for writing and publication guidance.
 
 Install [Task](https://taskfile.dev/docs/installation) to run the commands in `Taskfile.yml`.
 Run `task` to list available tasks.
@@ -19,14 +18,12 @@ task theme
 task dev
 task build
 task format
-task notebook-status
-task notebook-doctor
-task notebook-test
 ```
 
-Notebook status fits the terminal width, switching to wrapped fields below 93 columns.
-Use `COLUMNS=120 task notebook-status` to override the width, or
-`uv run --frozen python main.py status --json` for complete structured output.
+Start a post with `hugo new content posts/a-lowercase-slug.md`. New posts default to `draft: true`.
+Preview drafts with `hugo server --buildDrafts`; `task dev` and `task build` exclude them.
+Keep working notes in the draft, remove them before publication, and set `draft: false` only with
+Junaid's explicit approval. A draft is excluded from the site, not hidden from repository readers.
 
 Post contents stay fixed in the left margin at widths of at least 85rem, starting level
 with the post title. On narrower screens, they remain inline and collapsible.
