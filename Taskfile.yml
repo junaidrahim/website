@@ -26,18 +26,3 @@ tasks:
     desc: Format public content with Prettier
     cmds:
       - npx prettier content --write
-
-  notebook-status:
-    desc: Show active writing notebooks
-    cmds:
-      - uv run --frozen python main.py status
-
-  notebook-doctor:
-    desc: Check writing notebook structure and publication boundaries
-    cmds:
-      - uv run --frozen python main.py doctor
-
-  notebook-test:
-    desc: Run notebook CLI tests
-    cmds:
-      - uv run --frozen python -m unittest main.NotebookCliTest
